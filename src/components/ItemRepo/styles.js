@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const ItemContainer = styled.div`
-    widht: 80%;
+    width: 80%;
 
     h3{
         font-size: 32px;

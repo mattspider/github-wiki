@@ -8,5 +8,6 @@ export const Container = styled.div`
     height: 100vh;
     width: 100vw;
     margin: 20px 0 0 0;
+    background-color: redarkblue;
 `;
 

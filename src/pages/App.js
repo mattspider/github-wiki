@@ -12,18 +12,17 @@ function App() {
   const [currentRepo, setCurrentRepo] = useState('')
   const [repos, setRepos] = useState([])
 
-  const handleSerchRepo = async () => {
+  const handleSearchRepo = async () => {
 
-    const {response} = await api.get(`repos/${currentRepo}`)
+    const {data} = await api.get(`repos/${currentRepo}`)
 
-    if(response.status === 200){
+    if (data.id) {
+      const isExist = repos.find(repo => repo.id === data.id)
 
-      const isExist = repos.find(repo => repo.id === response.data.id)
-
-      if(isExist){
-        setRepos(prev => [...prev, response]);
-        setCurrentRepo('');
-        return;
+      if (!isExist) { 
+        setRepos(prev => [...prev, data]) 
+        setCurrentRepo('')
+        return
       }
     }
     alert('Repositório não encontrado')
@@ -38,10 +37,9 @@ function App() {
   return (
     <Container>
       <img src={gitLogo} width={72} height={72} alt='github logo'/>
-      <Input value={currentRepo} onChange={(e) => setCurrentRepo(e.target.value) }/>
-      <Button OnClick={handleSerchRepo}/>
+      <Input value={currentRepo} onChange={(e) => setCurrentRepo(e.target.value)}/>
+      <Button OnClick={handleSearchRepo}/>
       {repos.map(repo => <ItemRepo key={repo.id} handleRemoveRepo={handleRemoveRepo} repo={repo}/>)}
-      <ItemRepo />
     </Container>
   );
 }
