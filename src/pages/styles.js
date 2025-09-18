@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const InputContainer = styled.div`
+export const Container = styled.div`
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9,3 +9,4 @@ export const InputContainer = styled.div`
     width: 100vw;
     margin: 20px 0 0 0;
 `;
+

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-styled.div`
+export const InputContainer = styled.div`
     border: 1px solid #FAFAFA;
     border-radius: 20px;
 
